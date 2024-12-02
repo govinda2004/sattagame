@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1014206398340",
+    "project_id": "newton-rummy",
+    "storage_bucket": "newton-rummy.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1014206398340:android:fa41a84ae43e89f662e7d1",
+        "android_client_info": {
+          "package_name": "com.example.rummy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD96etvwjhTT6xVBpv3GmKdQkHyezqfpWo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

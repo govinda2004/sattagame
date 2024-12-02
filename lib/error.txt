@@ -1,0 +1,81 @@
+I/ViewRootImpl@d5e55c0[MainActivity](10325): ViewPostIme pointer 0
+I/ViewRootImpl@d5e55c0[MainActivity](10325): ViewPostIme pointer 1
+[GETX] GOING TO ROUTE /GameDownloadScreen
+D/CompatibilityChangeReporter(10325): Compat change id reported: 150939131; UID 10626; state: ENABLED
+D/OpenGLRenderer(10325): setSurface called with nullptr
+I/ViewRootImpl@d5e55c0[MainActivity](10325): MSG_WINDOW_FOCUS_CHANGED 0 1
+D/InsetsSourceConsumer(10325): ensureControlAlpha: for ITYPE_NAVIGATION_BAR on com.example.rummy/com.example.rummy.MainActivity
+D/InsetsSourceConsumer(10325): ensureControlAlpha: for ITYPE_STATUS_BAR on com.example.rummy/com.example.rummy.MainActivity
+I/ViewRootImpl@d5e55c0[MainActivity](10325): MSG_WINDOW_FOCUS_CHANGED 1 1
+I/InputMethodManager(10325): startInputAsyncOnWindowFocusGain - mService.startInputOrWindowGainedFocus
+[GETX] CLOSE TO ROUTE /GameDownloadScreen
+V/Toast   (10325): show: caller = com.example.rummy.MainActivity.configureFlutterEngine$lambda-0:93
+V/Toast   (10325): show: focusDisplayId = 0, isFocusInDesktop = false mCustomDisplayId=-1 isDexDualMode=false
+V/Toast   (10325): show: isActivityContext = true
+E/DartMessenger(10325): Uncaught exception in binary message listener
+E/DartMessenger(10325): java.lang.Exception: android.content.ActivityNotFoundException: No Activity found to handle Intent { act=com.unique.as.newtonrummy (has extras) }
+E/DartMessenger(10325): 	at com.example.rummy.MainActivity.configureFlutterEngine$lambda-0(MainActivity.kt:94)
+E/DartMessenger(10325): 	at com.example.rummy.MainActivity.$r8$lambda$msZ1V0XwPYQSYg2are9s2VJzVEo(Unknown Source:0)
+E/DartMessenger(10325): 	at com.example.rummy.MainActivity$$ExternalSyntheticLambda0.onMethodCall(Unknown Source:2)
+E/DartMessenger(10325): 	at io.flutter.plugin.common.MethodChannel$IncomingMethodCallHandler.onMessage(MethodChannel.java:262)
+E/DartMessenger(10325): 	at io.flutter.embedding.engine.dart.DartMessenger.invokeHandler(DartMessenger.java:295)
+E/DartMessenger(10325): 	at io.flutter.embedding.engine.dart.DartMessenger.lambda$dispatchMessageToQueue$0$io-flutter-embedding-engine-dart-DartMessenger(DartMessenger.java:319)
+E/DartMessenger(10325): 	at io.flutter.embedding.engine.dart.DartMessenger$$ExternalSyntheticLambda0.run(Unknown Source:12)
+E/DartMessenger(10325): 	at android.os.Handler.handleCallback(Handler.java:938)
+E/DartMessenger(10325): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+E/DartMessenger(10325): 	at android.os.Looper.loopOnce(Looper.java:226)
+E/DartMessenger(10325): 	at android.os.Looper.loop(Looper.java:313)
+E/DartMessenger(10325): 	at android.app.ActivityThread.main(ActivityThread.java:8663)
+E/DartMessenger(10325): 	at java.lang.reflect.Method.invoke(Native Method)
+E/DartMessenger(10325): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+E/DartMessenger(10325): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1135)
+E/DartMessenger(10325): Caused by: android.content.ActivityNotFoundException: No Activity found to handle Intent { act=com.unique.as.newtonrummy (has extras) }
+E/DartMessenger(10325): 	at android.app.Instrumentation.checkStartActivityResult(Instrumentation.java:2100)
+E/DartMessenger(10325): 	at android.app.Instrumentation.execStartActivity(Instrumentation.java:1747)
+E/DartMessenger(10325): 	at android.app.Activity.startActivityForResult(Activity.java:5473)
+E/DartMessenger(10325): 	at android.app.Activity.startActivityForResult(Activity.java:5431)
+E/DartMessenger(10325): 	at android.app.Activity.startActivity(Activity.java:5817)
+E/DartMessenger(10325): 	at android.app.Activity.startActivity(Activity.java:5770)
+E/DartMessenger(10325): 	at com.example.rummy.MainActivity.configureFlutterEngine$lambda-0(MainActivity.kt:91)
+E/DartMessenger(10325): 	... 14 more
+E/flutter (10325): [ERROR:flutter/runtime/dart_vm_initializer.cc(41)] Unhandled Exception: MissingPluginException(No implementation found for method run_apk on channel com.game.main)
+E/flutter (10325): #0      MethodChannel._invokeMethod
+E/flutter (10325): <asynchronous suspension>
+E/flutter (10325):
+I/ViewRootImpl@d5e55c0[MainActivity](10325): stopped(false) old=false
+I/DecorView(10325): notifyKeepScreenOnChanged: keepScreenOn=false
+I/ViewRootImpl@d5e55c0[MainActivity](10325): Relayout returned: old=(0,0,720,1600) new=(0,0,720,1600) req=(720,1600)0 dur=12 res=0x1 s={true -5476376627945443328} ch=false fn=85
+I/ViewRootImpl@d5e55c0[MainActivity](10325): updateBoundsLayer: t = android.view.SurfaceControl$Transaction@57a7f0f sc = Surface(name=Bounds for - com.example.rummy/com.example.rummy.MainActivity@0)/@0xc78db9c frame = 85
+I/ViewRootImpl@d5e55c0[MainActivity](10325): mWNT: t = android.view.SurfaceControl$Transaction@57a7f0f fN = 85 android.view.ViewRootImpl.prepareSurfaces:2778 android.view.ViewRootImpl.performTraversals:4024 android.view.ViewRootImpl.doTraversal:2919
+I/ViewRootImpl@d5e55c0[MainActivity](10325): mWNT: merge t to BBQ
+I/ViewRootImpl@d5e55c0[MainActivity](10325): ViewPostIme pointer 0
+I/ViewRootImpl@d5e55c0[MainActivity](10325): ViewPostIme pointer 1
+[GETX] GOING TO ROUTE /GameDownloadScreen
+I/ViewRootImpl@d5e55c0[MainActivity](10325): ViewPostIme key 0
+I/ViewRootImpl@d5e55c0[MainActivity](10325): ViewPostIme key 1
+[GETX] CLOSE TO ROUTE /GameDownloadScreen
+I/ViewRootImpl@d5e55c0[MainActivity](10325): MSG_WINDOW_FOCUS_CHANGED 0 1
+W/System  (10325): A resource failed to call close.
+W/System  (10325): A resource failed to call close.
+E/AndroidRuntime(10325): FATAL EXCEPTION: Thread-7
+E/AndroidRuntime(10325): Process: com.example.rummy, PID: 10325
+E/AndroidRuntime(10325): android.database.CursorIndexOutOfBoundsException: Index 0 requested, with a size of 0
+E/AndroidRuntime(10325): 	at android.database.AbstractCursor.checkPosition(AbstractCursor.java:521)
+E/AndroidRuntime(10325): 	at android.database.AbstractWindowedCursor.checkPosition(AbstractWindowedCursor.java:139)
+E/AndroidRuntime(10325): 	at android.database.AbstractWindowedCursor.getLong(AbstractWindowedCursor.java:77)
+E/AndroidRuntime(10325): 	at android.database.CursorWrapper.getLong(CursorWrapper.java:131)
+E/AndroidRuntime(10325): 	at android.database.CursorWrapper.getLong(CursorWrapper.java:131)
+E/AndroidRuntime(10325): 	at android.app.DownloadManager$CursorTranslator.getLong(DownloadManager.java:2379)
+E/AndroidRuntime(10325): 	at android.app.DownloadManager$CursorTranslator.getInt(DownloadManager.java:2369)
+E/AndroidRuntime(10325): 	at com.example.flutter_file_downloader.core.DownloadTask$1.run(DownloadTask.java:66)
+E/AndroidRuntime(10325): 	at java.lang.Thread.run(Thread.java:1012)
+I/flutter (10325): downloadFile error: PlatformException(Download file error, 0, null, null)
+E/flutter (10325): [ERROR:flutter/runtime/dart_vm_initializer.cc(41)] Unhandled Exception: Null check operator used on a null value
+E/flutter (10325): #0      _GameDownloadScreenState.downloadGame.<anonymous closure>
+E/flutter (10325): <asynchronous suspension>
+E/flutter (10325): #1      _GameDownloadScreenState.downloadGame
+E/flutter (10325): <asynchronous suspension>
+E/flutter (10325):
+I/Process (10325): Sending signal. PID: 10325 SIG: 9
+Lost connection to device.
+Exited (sigterm)
