@@ -6,6 +6,7 @@ import 'package:rummy/screens/register.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../repository/authentication.dart';
+import '../repository/wallet.dart';
 import '../screens/inbox.dart';
 import '../screens/kyc.dart';
 import '../screens/leaderboard.dart';
@@ -13,191 +14,242 @@ import '../screens/profile/profile.dart';
 import '../screens/withdrawl/withdrawl.dart';
 
 class MyDrawer extends StatelessWidget {
-  const MyDrawer({
-    Key? key,
-  }) : super(key: key);
+  const MyDrawer({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Drawer(
-        width: 250,
-        child: SizedBox(
-          width: 200,
+        width: 270,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.grey[200],
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.shade300,
+                offset: const Offset(0, 3),
+                blurRadius: 8.0,
+                spreadRadius: 2.0,
+              ),
+            ],
+          ),
           child: Column(
             children: [
-              // const SizedBox(height: 20),
-              ListTile(
-                onTap: () {
-                  Get.to(() => const Profile());
-                },
-                tileColor: const Color.fromARGB(255, 207, 205, 205),
-                leading: const Icon(
-                  Icons.person,
-                  color: Colors.black,
-                  size: 40,
+              // Header Section
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple.shade50,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.deepPurple.shade100,
+                      blurRadius: 5.0,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
                 ),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                title: Text(
-                  '${data['playerId'] ?? ''}\nCash: Rs.0.0\nChips: 9750',
-                  style: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
+                child: ListTile(
+                  onTap: () {
+                    Get.to(() => const Profile());
+                  },
+                  leading: CircleAvatar(
+                    backgroundColor: const Color.fromARGB(255, 125, 16, 8),
+                    radius: 25,
+                    child: const Icon(
+                      Icons.person,
+                      color: Colors.white,
+                      size: 30,
+                    ),
                   ),
+                  title: Obx(() {
+                    final player = playerData.value?["player"];
+                    final walletData = wallet["Wallets"];
+                    final totalcash = walletData["totalRealBalance"];
+                    final chips =  walletData["totalFunChips"].toString();
+
+                    return Text(
+                      player != null
+                          ? 'User Name: ${player["firstName"] ?? ""} ${player["lastName"] ?? ""}\nCash: Rs.${totalcash.toStringAsFixed(2)}\nChips: $chips'
+                          : 'User Name: Loading...\nCash: Rs.0.0\nChips: 0',
+                      style: const TextStyle(
+                        color: Colors.black87,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    );
+                  }),
                 ),
               ),
-              const Divider(),
-              ListTile(
-                onTap: () {
-                  if (playerData.value["player"]["kyc"] == "verified") {
-                    Get.to(() => const KYC());
-                  } else {
-                    Fluttertoast.showToast(msg: "KYC is already verified");
-                  }
-                },
-                leading: const Icon(
-                  Icons.person,
-                  color: Colors.black,
-                  size: 25,
-                ),
-                title: const Text(
-                  'KYC',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                trailing: playerData.value["player"]["kyc"] == "verified"
-                    ? const Icon(
-                        Icons.verified_user,
-                        color: Colors.green,
-                      )
-                    : null,
-              ),
-              const Divider(),
-              ListTile(
-                onTap: () {
-                  Get.to(() => Withdrawl());
-                },
-                leading: const Icon(
-                  Icons.money,
-                  color: Colors.black,
-                  size: 25,
-                ),
-                title: const Text(
-                  'Withdrawal',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              const Divider(),
-              ListTile(
-                onTap: () {
-                  Get.to(() => const Inbox());
-                },
-                leading: const Icon(
-                  Icons.inbox,
-                  color: Colors.black,
-                  size: 25,
-                ),
-                title: const Text(
-                  'Inbox',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              const Divider(),
-              ListTile(
-                onTap: () {
-                  Get.to(() => const Leaderboard(
-                        fromMenu: true,
-                      ));
-                },
-                leading: const Icon(
-                  Icons.leaderboard_outlined,
-                  color: Colors.black,
-                  size: 25,
-                ),
-                title: const Text(
-                  'Leaderboard',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-              const Divider(),
-              // ListTile(
-              //   onTap: () {
-              //     Get.to(() => LoyaltyPoints());
-              //   },
-              //   leading: const Icon(
-              //     Icons.podcasts,
-              //     color: Colors.black,
-              //     size: 25,
-              //   ),
-              //   title: const Text(
-              //     'Loyalty Points',
-              //     style: TextStyle(
-              //       color: Colors.black,
-              //       fontSize: 13,
-              //       fontWeight: FontWeight.bold,
-              //     ),
-              //   ),
-              // ),
               // const Divider(),
-              ListTile(
-                onTap: () {
-                  Share.share(
-                    'check out my website https://example.com',
-                    subject: 'Look what I made!',
-                  );
-                },
-                leading: const Icon(
-                  Icons.share,
-                  color: Colors.black,
-                  size: 25,
-                ),
-                title: const Text(
-                  'Share App',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                  ),
+
+              // Menu Options
+              Expanded(
+                child: ListView(
+                  children: [
+                    _buildMenuItem(
+                      icon: Icons.person,
+                      text: "KYC",
+                      onTap: () {
+                        Get.to(() => const KYC());
+                      },
+                    ),
+                    _buildMenuItem(
+                      icon: Icons.money,
+                      text: "Withdrawal",
+                      onTap: () {
+                        Get.to(() => Withdrawl());
+                      },
+                    ),
+                    _buildMenuItem(
+                      icon: Icons.inbox,
+                      text: "Inbox",
+                      onTap: () {
+                        Get.to(() => const Inbox());
+                      },
+                    ),
+                    _buildMenuItem(
+                      icon: Icons.leaderboard_outlined,
+                      text: "Leaderboard",
+                      onTap: () {
+                        Get.to(() => const Leaderboard(fromMenu: true));
+                      },
+                    ),
+                    _buildMenuItem(
+                      icon: Icons.share,
+                      text: "Share App",
+                      onTap: () {
+                        Share.share(
+                          'Check out my app: https://example.com',
+                          subject: 'Look what I made!',
+                        );
+                      },
+                    ),
+                    _buildMenuItem(
+                      icon: Icons.exit_to_app_outlined,
+                      text: "Log Out",
+                      onTap: () async {
+                        showLogoutPopup(context);
+                      },
+                    ),
+                  ],
                 ),
               ),
-              const Divider(),
-              ListTile(
-                onTap: () async {
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+  void showLogoutPopup(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+        title: Row(
+          children: const [
+            Icon(
+              Icons.logout,
+              color: Colors.orange,
+            ),
+            SizedBox(width: 8),
+            Text(
+              'Logout',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: Color.fromARGB(255, 125, 16, 8),
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          'Are you sure you want to logout?',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 16),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.orange,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+                onPressed: () async{
+                  Navigator.pop(context);
+                },
+                child: const Text(
+                  ' No ',
+                  style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white),
+                ),
+              ),
+              SizedBox(width: 26,),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color.fromARGB(255, 125, 16, 8),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                ),
+                onPressed: () async{
                   await GetStorage().erase();
                   Get.offAll(() => Register(isLogin: false));
                 },
-                leading: const Icon(
-                  Icons.exit_to_app_outlined,
-                  color: Colors.black,
-                  size: 25,
-                ),
-                title: const Text(
-                  'Log Out',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                  ),
+                child: const Text(
+                  ' Yes ',
+                  style: TextStyle(fontWeight: FontWeight.bold,color: Colors.white),
                 ),
               ),
-              const Divider(),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+  Widget _buildMenuItem({
+    required IconData icon,
+    required String text,
+    required VoidCallback onTap,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.shade300,
+              offset: const Offset(0, 2),
+              blurRadius: 6.0,
+            ),
+          ],
+        ),
+        child: ListTile(
+          onTap: onTap,
+          leading: Icon(
+            icon,
+            color: Color.fromARGB(255, 125, 16, 8),
+            size: 25,
+          ),
+          title: Text(
+            text,
+            style: const TextStyle(
+              color: Colors.black87,
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          trailing: const Icon(
+            Icons.arrow_forward_ios,
+            color: Colors.black54,
+            size: 18,
           ),
         ),
       ),

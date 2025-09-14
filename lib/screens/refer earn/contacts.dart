@@ -4,6 +4,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
+import 'package:flutter_sms/flutter_sms.dart';
 import 'package:get/get.dart';
 import 'package:rummy/custom/custom_elevated_button.dart';
 import 'package:rummy/screens/bottom_navigation.dart';
@@ -132,6 +133,14 @@ class _ContactsState extends State<Contacts> {
                               //   contact.phones[0].toString(),
                               //   'some body',
                               // );
+                              try {
+                                await sendSMS(
+                                  message: 'some body',
+                                  recipients: [contact.phones[index].toString()],
+                                );
+                              } catch (e) {
+                                log('Failed to send SMS: $e');
+                              }
                             },
                             size: const Size(100, 30),
                             needShadow: false,

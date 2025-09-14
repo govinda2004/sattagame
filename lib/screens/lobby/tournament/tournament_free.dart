@@ -15,7 +15,7 @@ class TournamentFree extends StatelessWidget {
     return SizedBox(
       height: MediaQuery.of(context).size.height * 0.6,
       child: ListView.builder(
-        itemCount: 0,
+        itemCount: 5,
         itemBuilder: (context, index) {
           return Padding(
             padding: const EdgeInsets.all(8.0),

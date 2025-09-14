@@ -4,7 +4,8 @@ import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
 class Token extends GetxController {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   static sendToken(var token) async {
     await http

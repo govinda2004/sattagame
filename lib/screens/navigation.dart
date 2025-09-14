@@ -10,6 +10,7 @@ import 'package:rummy/screens/refer%20earn/referearn.dart';
 
 import '../custom/my_drawer.dart';
 import '../repository/coupon.dart';
+import '../repository/wallet.dart';
 
 class Navigation extends StatefulWidget {
   final int index;
@@ -53,9 +54,24 @@ class _NavigationState extends State<Navigation> {
         child: Scaffold(
           key: _scaffoldKey,
           appBar: AppBar(
+            elevation: 0,
+            backgroundColor: Colors.transparent,
+            flexibleSpace: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color.fromARGB(255, 125, 16, 8), Color(0xFFFDE6AB)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+              ),
+            ),
             leading: Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Image.asset('assets/logo without background.png'),
+              child: Image.asset(
+                'assets/logo without background.png',
+                height: 40,
+                width: 40,
+              ),
             ),
             centerTitle: true,
             actions: [
@@ -66,54 +82,103 @@ class _NavigationState extends State<Navigation> {
                   Get.to(() => const AddCash());
                 },
                 size: const Size(110, 45),
-                needShadow: false,
+                needShadow: true, // Adds subtle shadow for the button
               ),
             ],
-            title: const Column(
+            title: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  'Chips',
-                  style: TextStyle(
-                    color: Colors.white54,
-                    fontSize: 10,
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      '0',
-                      style: TextStyle(
+                // SizedBox(height: 10,),
+                // Text(
+                //   'Chips',
+                //   style: const TextStyle(
+                //     color: Colors.white70,
+                //     fontSize: 12,
+                //     fontWeight: FontWeight.w500,
+                //   ),
+                // ),
+                // const SizedBox(height: 2),
+                Obx(() {
+                  final walletData = wallet["Wallets"];
+                  final isLoading =  walletData == null;
+
+                  return isLoading
+                      ? const Center(
+                    child: SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
                         color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
+                        strokeWidth: 2,
                       ),
                     ),
-                    Icon(
-                      Icons.refresh_outlined,
-                      color: Colors.green,
-                      size: 20,
-                    ),
-                  ],
-                ),
+                  )
+                      : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Column(
+                        children: [
+                          Text(
+                            'Chips',
+                            style: const TextStyle(
+                              color: Colors.white70,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          Text(
+                            walletData["totalFunChips"].toString(),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 16,
+                            ),
+                          ),
+
+                        ],
+                      ),
+                      IconButton(
+                        icon: const Icon(
+                          Icons.refresh_outlined,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                        onPressed: () {
+                          Wallet.getWalletDetails();
+                        },
+                      ),
+                    ],
+                  );
+                }),
               ],
             ),
             iconTheme: const IconThemeData(
-              color: Color.fromARGB(255, 125, 16, 8),
+              color: Colors.white, // Adjusted color for menu icon
             ),
           ),
-          endDrawer: const MyDrawer(),
+            endDrawer: const MyDrawer(),
           body: body[index],
           bottomNavigationBar: Container(
-            decoration: const BoxDecoration(
-              boxShadow: [
-                BoxShadow(
-                  color: Color.fromARGB(255, 183, 181, 181),
-                  blurRadius: 10.0,
-                ),
-              ],
+            height:55,
+            margin: EdgeInsets.only(left: 10, right: 10, bottom: 6),
+            padding: EdgeInsets.all(0),
+            decoration: BoxDecoration(
+              // color: Colors.red[400],
+              color: Color.fromARGB(255, 125, 16, 8),
+              borderRadius: BorderRadius.circular(40), // Rounded corners
             ),
+            // decoration: const BoxDecoration(
+            //   boxShadow: [
+            //     BoxShadow(
+            //       color: Color.fromARGB(255, 183, 181, 181),
+            //       blurRadius: 10.0,
+            //     ),
+            //   ],
+            // ),
             child: BottomNavigationBar(
+              backgroundColor: Colors.transparent,
+              iconSize: 24,
+              elevation: 0,
               onTap: (value) {
                 index = 4;
                 if (index == value) {
@@ -125,10 +190,10 @@ class _NavigationState extends State<Navigation> {
               },
               type: BottomNavigationBarType.fixed,
               currentIndex: index,
-              selectedItemColor: const Color.fromARGB(255, 125, 16, 8),
-              unselectedItemColor: Colors.black,
+              selectedItemColor:  Colors.orange,
+              unselectedItemColor: Colors.white,
               selectedIconTheme: const IconThemeData(
-                color: Color.fromARGB(255, 125, 16, 8),
+                color: Colors.orange,
               ),
               showSelectedLabels: true,
               showUnselectedLabels: true,
@@ -139,11 +204,12 @@ class _NavigationState extends State<Navigation> {
                   icon: SvgPicture.asset(
                     'assets/announce.svg',
                     height: 20,
+                    color:  Colors.white,
                   ),
                   activeIcon: SvgPicture.asset(
                     'assets/announce.svg',
                     height: 20,
-                    color: const Color.fromARGB(255, 125, 16, 8),
+                    color:  Colors.orange,
                   ),
                   label: 'Promotions',
                 ),
@@ -151,11 +217,12 @@ class _NavigationState extends State<Navigation> {
                   icon: SvgPicture.asset(
                     'assets/star badge.svg',
                     height: 20,
+                    color:  Colors.white,
                   ),
                   activeIcon: SvgPicture.asset(
                     'assets/star badge.svg',
                     height: 20,
-                    color: const Color.fromARGB(255, 125, 16, 8),
+                    color: Colors.orange,
                   ),
                   label: 'Leaderboard',
                 ),
@@ -163,11 +230,12 @@ class _NavigationState extends State<Navigation> {
                   icon: SvgPicture.asset(
                     'assets/heart.svg',
                     height: 20,
+                    color:  Colors.white,
                   ),
                   activeIcon: SvgPicture.asset(
                     'assets/heart.svg',
                     height: 20,
-                    color: const Color.fromARGB(255, 125, 16, 8),
+                    color: Colors.orange,
                   ),
                   label: 'Lobby',
                 ),
@@ -176,18 +244,19 @@ class _NavigationState extends State<Navigation> {
                   activeIcon: Image.asset(
                     'assets/Asset 24.png',
                     height: 20,
-                    color: const Color.fromARGB(255, 125, 16, 8),
+                    color: Colors.orange,
                   ),
                   icon: Image.asset(
                     'assets/Asset 25.png',
                     height: 20,
+                    color:  Colors.white,
                   ),
                 ),
                 const BottomNavigationBarItem(
                   icon: Icon(Icons.menu),
                   activeIcon: Icon(
                     Icons.menu,
-                    color: Color(0xffD1251B),
+                    color: Colors.orange,
                   ),
                   label: 'Menu',
                 ),

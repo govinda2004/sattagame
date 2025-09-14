@@ -8,7 +8,8 @@ import '../models.dart/get_banners.dart';
 AppBanners? bannerData;
 
 class Banners {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   static List banners = [
     'Home-Page',

@@ -1,8 +1,8 @@
-// ignore_for_file: invalid_use_of_protected_member, body_might_complete_normally_catch_error
 
 import 'dart:convert' show jsonDecode;
 import 'dart:developer' show log;
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
@@ -16,7 +16,8 @@ var data = {}.obs;
 var playerData = {}.obs;
 
 class Auth extends GetxController {
-  static String baseUrl = "http://api.newtonrummy.com";
+  // static String baseUrl = "https://api.newtonrummy.com";
+  static String baseUrl = "https://server.newtonrummy.com";
 
   Future register({
     username,
@@ -38,18 +39,88 @@ class Auth extends GetxController {
       },
     ).then((value) {
       log(value.body);
-      if (value.statusCode == 200) {
-        log('registration successful');
+      final response = jsonDecode(value.body);
+
+      if (value.statusCode == 200 && response['error'] == false) {
+        log('Registration successful');
         Toast.myToast(content: 'Registration Successful');
-        data.value = jsonDecode(value.body) as Map;
-        log(data.value.toString());
+        data.value = response;
+        log("Result:${data.value.toString()}");
         Get.offAll(() => OTPVerification(isSignup: true, phone: phone));
+      } else if (response['error'] == true) {
+        // Show an alert if the phone number is already in use
+        showAlreadyUsedAlert();
       } else {
-        Toast.myToast(content: 'Registration Unsuccessful');
+        Toast.myToast(content: 'Something went wrong!');
       }
+      // if (value.statusCode == 200) {
+      //   log('registration successful');
+      //   Toast.myToast(content: 'Registration Successful');
+      //   data.value = jsonDecode(value.body) as Map;
+      //   log("Result:${data.value.toString()}");
+      //   Get.offAll(() => OTPVerification(isSignup: true, phone: phone));
+      // } else {
+      //   Toast.myToast(content: 'Registration Unsuccessful');
+      // }
     }).catchError((e) {
       log(e.toString());
     });
+  }
+  void showAlreadyUsedAlert() {
+    Get.dialog(
+      AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        titlePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        title: Row(
+          children: const [
+            Icon(
+              Icons.warning_amber_rounded,
+              color: Color.fromARGB(255, 128, 21, 14),
+              size: 24,
+            ),
+            SizedBox(width: 8),
+            Text(
+              'Phone Number In Use',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Color.fromARGB(255, 128, 21, 14),
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          'This phone number is already associated with an account. Please use a different number or log in.',
+          style: TextStyle(fontSize: 14, color: Colors.black87),
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.orange,
+              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 6),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            onPressed: () {
+              Get.back(); // Close the alert dialog
+            },
+            child: const Text(
+              'OK',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   static verifyOtpForSignup(String phone, String otp) async {
@@ -111,8 +182,8 @@ class Auth extends GetxController {
     log("changing user details ${body.toString()}");
     await http
         .put(Uri.parse('$baseUrl/api/player/update-player/${data["playerId"]}'),
-            headers: {"Authorization": "Bearer ${data['accessToken']}"},
-            body: body)
+        headers: {"Authorization": "Bearer ${data['accessToken']}"},
+        body: body)
         .then((value) {
       if (value.statusCode == 200) {
         log('Details updated');
@@ -127,32 +198,132 @@ class Auth extends GetxController {
     });
   }
 
-  Future loginPhone({phone, bool? canPush = true}) async {
-    await http.post(
-      Uri.parse('$baseUrl/api/player/signin-two'),
-      body: {
-        'phone': phone,
-      },
-    ).then((value) {
-      log(value.body.toString());
-      if (value.statusCode == 200) {
-        if (canPush!) {
-          Get.to(
-            () => OTPVerification(
+
+
+  Future<void> loginPhone({required String phone, bool? canPush = true}) async {
+    // Get.offAll(() => const Navigation(index: 2));
+
+    try {
+      final response = await http.post(
+        Uri.parse('$baseUrl/api/player/signin-two'),
+        body: {'phone': phone},
+      );
+
+      log(response.body.toString());
+
+      if (response.statusCode == 200) {
+        final responseData = jsonDecode(response.body) as Map<String, dynamic>;
+
+        // if (responseData['error'] == false) {
+          if (canPush!) {
+            Get.to(() => OTPVerification(
               phone: phone,
               isSignup: false,
-            ),
-          );
-        }
-        Toast.myToast(content: 'OTP sent');
-        data.value = jsonDecode(value.body) as Map;
+            ));
+          }
+          Toast.myToast(content: 'OTP sent');
+          data.value = responseData;
+        // } else {
+        //   // Handle account not found case
+        //   showSignupAlert();
+        // }
+      } else {
+        showSignupAlert();
+        // log('Error: ${response.statusCode}');
+        // Toast.myToast(content: 'Something went wrong. Please try again.');
       }
-    }).catchError((e) {
+    } catch (e) {
       log(e.toString());
-    });
+      Toast.myToast(content: 'Network error. Please check your connection.');
+    }
   }
 
+  void showSignupAlert() {
+    Get.dialog(
+      AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20), // Rounded corners
+        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8), // Minimized padding
+        titlePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12), // Reduced title padding
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: const [
+            Icon(
+              Icons.warning_amber_rounded,
+              color: Color.fromARGB(255, 128, 21, 14),
+              size: 24, // Smaller icon size
+            ),
+            SizedBox(width: 6),
+            Text(
+              'Account Not Found',
+              style: TextStyle(
+                fontSize: 16, // Reduced font size
+                fontWeight: FontWeight.bold,
+                color: Color.fromARGB(255, 128, 21, 14),
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          'We couldn\'t find an account associated with this number. Sign up to get started!',
+          textAlign: TextAlign.start,
+          style: TextStyle(fontSize: 14, color: Colors.black87), // Smaller font
+        ),
+        actionsAlignment: MainAxisAlignment.center, // Center action buttons
+        actions: [
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.orange,
+              padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 6),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+            ),
+            onPressed: () {
+              Get.back(); // Dismiss the dialog
+            },
+            child: const Text(
+              'OK',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 14, // Smaller font
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Future loginPhone({phone, bool? canPush = true}) async {
+  //   await http.post(
+  //     Uri.parse('$baseUrl/api/player/signin-two'),
+  //     body: {
+  //       'phone': phone,
+  //     },
+  //   ).then((value) {
+  //     log(value.body.toString());
+  //     if (value.statusCode == 200) {
+  //       if (canPush!) {
+  //         Get.to(
+  //               () => OTPVerification(
+  //             phone: phone,
+  //             isSignup: false,
+  //           ),
+  //         );
+  //       }
+  //       Toast.myToast(content: 'OTP sent');
+  //       data.value = jsonDecode(value.body) as Map;
+  //     }
+  //   }).catchError((e) {
+  //     log(e.toString());
+  //   });
+  // }
+
   verifyLoginOtp({phone, otp}) async {
+    // Get.offAll(() => const Navigation(index: 2));
     await http.post(
       Uri.parse('$baseUrl/api/player/verify-otp'),
       body: {
@@ -236,7 +407,7 @@ class Auth extends GetxController {
       } else {
         Toast.myToast(
             content:
-                'Sign In Unsuccessful.. ${jsonDecode(value.body)['message']}');
+            'Sign In Unsuccessful.. ${jsonDecode(value.body)['message']}');
       }
     }).catchError((e) {
       log(e.toString());

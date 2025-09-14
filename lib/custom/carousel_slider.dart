@@ -32,14 +32,34 @@ class _CarouselState extends State<Carousel> {
     "https://cdn.pixabay.com/photo/2016/11/22/07/09/spruce-1848543__340.jpg"
   ].obs;
 
+  // getDisplayBanners() {
+  //   imageList.value.clear();
+  //   for (var value in bannerData!.banners!) {
+  //     if (value.bannerPosition == widget.position) {
+  //       log("banner image is ${value.bannerImage!.toList().toString()}");
+  //       imageList.value.addAll(value.bannerImage!);
+  //     }
+  //   }
+  //   log("imageList is ${imageList.toList().toString()}");
+  // }
   getDisplayBanners() {
+    if (bannerData == null || bannerData!.banners == null) {
+      log("bannerData or its banners are null");
+      return;
+    }
+
     imageList.value.clear();
     for (var value in bannerData!.banners!) {
       if (value.bannerPosition == widget.position) {
-        log("banner image is ${value.bannerImage!.toList().toString()}");
-        imageList.value.addAll(value.bannerImage!);
+        if (value.bannerImage != null) {
+          log("banner image is ${value.bannerImage!.toList().toString()}");
+          imageList.value.addAll(value.bannerImage!);
+        } else {
+          log("No banner images available for position ${widget.position}");
+        }
       }
     }
+
     log("imageList is ${imageList.toList().toString()}");
   }
 

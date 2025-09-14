@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rummy/screens/loading.dart';
+import 'package:rummy/screens/register.dart';
 
 class Splash extends StatelessWidget {
   const Splash({super.key});
@@ -8,7 +9,7 @@ class Splash extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Future.delayed(const Duration(seconds: 3), () {
-      Get.off(() => const LoadingScreen());
+      Get.off(() => Register(isLogin: true));
     });
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 125, 16, 8),

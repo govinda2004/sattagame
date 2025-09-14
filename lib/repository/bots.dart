@@ -4,7 +4,8 @@ import 'package:http/http.dart' as http;
 import 'package:rummy/repository/authentication.dart';
 
 class Bots {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   static createBulkBots({required Map body}) async {
     await http

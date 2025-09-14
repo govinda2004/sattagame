@@ -14,11 +14,10 @@ class TournamentAll extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // log(allTournaments["tournament"].runtimeType.toString());
-    // log(allTournaments.keys.toString());
-    // log(allTournaments.values.toString());
-    // log(allTournaments["tournament"].length.toString());
-    var tournaments = TournamentsAll.fromJson(allTournaments);
+    // Ensure that allTournaments is not null and parse it.
+    var tournaments = allTournaments != null
+        ? TournamentsAll.fromJson(allTournaments)
+        : TournamentsAll(tournaments: []);
 
     return SizedBox(
       height: MediaQuery.of(context).size.height * 0.6,

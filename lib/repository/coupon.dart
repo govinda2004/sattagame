@@ -8,7 +8,8 @@ import 'package:rummy/repository/authentication.dart';
 RxMap coupons = {}.obs;
 
 class Coupon extends GetxController {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   static createCoupon({required Map body}) async {
     await http

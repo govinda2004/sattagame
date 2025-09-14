@@ -17,7 +17,8 @@ var pool = {}.obs;
 var deals = {}.obs;
 
 class GamesRepo extends GetxController {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   createGame({
     required String gameType,

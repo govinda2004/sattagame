@@ -8,7 +8,8 @@ import 'authentication.dart';
 RxList states = [].obs;
 
 class States {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   getAllStates() async {
     log(data['accessToken']);

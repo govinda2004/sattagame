@@ -14,10 +14,10 @@ class ProfileDetails extends StatelessWidget {
   ProfileDetails({super.key});
 
   final TextEditingController _username = TextEditingController.fromValue(
-        TextEditingValue(
-          text: playerData['player']['userName'],
-        ),
-      ),
+    TextEditingValue(
+      text: playerData['player']['firstName'] + " " + playerData['player']['lastName'],
+    ),
+  ),
       password = TextEditingController(),
       email = TextEditingController.fromValue(
         TextEditingValue(
@@ -31,52 +31,20 @@ class ProfileDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        color: Colors.white,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           username(),
           const Divider(color: Colors.black26),
-          // const Padding(
-          //   padding: EdgeInsets.all(8.0),
-          //   child: Text(
-          //     'Password',
-          //     style: TextStyle(
-          //       fontSize: 12,
-          //       color: Colors.black,
-          //     ),
-          //   ),
-          // ),
-          // passwordRow(password: password),
-          // const Divider(color: Colors.black26),
           emailRow(email: email, password: password),
           const Divider(color: Colors.black26),
           phoneRow(phone: phone),
-          const Divider(color: Colors.black26),
-          // const Padding(
-          //   padding: EdgeInsets.all(8.0),
-          //   child: Text(
-          //     'My Avatar',
-          //     style: TextStyle(
-          //       fontSize: 12,
-          //       color: Colors.black,
-          //     ),
-          //   ),
-          // ),
-          // const Center(
-          //   child: CustomContainer(
-          //     child: Center(
-          //       child: Text(
-          //         'SAVE',
-          //         style: TextStyle(
-          //           color: Colors.green,
-          //           fontSize: 15,
-          //         ),
-          //       ),
-          //     ),
-          //   ),
-          // ),
-          const SizedBox(height: 5),
+          // const Divider(color: Colors.black26),
+          // const SizedBox(height: 5),
         ],
       ),
     );
@@ -88,21 +56,36 @@ class ProfileDetails extends StatelessWidget {
       child: Row(
         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            "User Name\n${_username.text}",
-            style: const TextStyle(
-              fontSize: 12,
-              color: Colors.black,
-            ),
+          Icon(Icons.person, color: Colors.orange,),
+          SizedBox(width: 10,),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "User Name",
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.black54,
+                ),
+              ),
+              SizedBox(height: 2,),
+              Text(
+                "${_username.text}",
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.black,
+                ),
+              ),
+            ],
           ),
           const Spacer(),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(
-              Icons.info_outline_rounded,
-              color: Color(0xffD1251B),
-            ),
-          ),
+          // IconButton(
+          //   onPressed: () {},
+          //   icon: const Icon(
+          //     Icons.info_outline_rounded,
+          //     color: Color(0xffD1251B),
+          //   ),
+          // ),
           InkWell(
             onTap: () {
               CustomDialog.showDialog(
@@ -132,20 +115,9 @@ class ProfileDetails extends StatelessWidget {
                 'Details',
               );
             },
-            child: const CustomContainer(
-              child: Padding(
+            child: Padding(
                 padding: EdgeInsets.all(8.0),
-                child: Center(
-                  child: Text(
-                    'Change',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+                child: const Icon(Icons.edit_rounded,color: Color.fromARGB(255, 125, 16, 8),))
           ),
         ],
       ),
@@ -167,53 +139,66 @@ class phoneRow extends StatelessWidget {
       child: Row(
         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            'Mobile\n${phone.text}',
-            style: const TextStyle(
-              fontSize: 12,
-              color: Colors.black,
-            ),
+          Icon(Icons.phone, color: Colors.orange,),
+          SizedBox(width: 10,),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Mobile  No.",
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.black54,
+                ),
+              ),
+              SizedBox(height: 2,),
+              Text(
+                "${phone.text}",
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.black,
+                ),
+              ),
+            ],
           ),
+          // Text(
+          //   'Mobile\n${phone.text}',
+          //   style: const TextStyle(
+          //     fontSize: 12,
+          //     color: Colors.black,
+          //   ),
+          // ),
           const Spacer(),
           InkWell(
             onTap: () {
-              CustomDialog.showDialog(
-                [
-                  CustomTextField(
-                    phone: phone,
-                    hint: 'Mobile Number',
-                    type: TextInputType.phone,
-                    icon: const Icon(Icons.mobile_friendly),
-                    padding: true,
-                  ),
-                  CustomButton(
-                    text: 'Change',
-                    onPress: () {
-                      Get.back();
-                      Toast.myToast(
-                          content: 'Phone number changed successfully');
-                    },
-                    size: const Size(100, 30),
-                    needShadow: false,
-                  ),
-                ],
-                'Details',
-              );
+              Toast.myToast(
+                  content: "You can't change mobile number");
+              // CustomDialog.showDialog(
+              //   [
+              //     CustomTextField(
+              //       phone: phone,
+              //       hint: 'Mobile Number',
+              //       type: TextInputType.phone,
+              //       icon: const Icon(Icons.mobile_friendly),
+              //       padding: true,
+              //     ),
+              //     CustomButton(
+              //       text: 'Change',
+              //       onPress: () {
+              //         Get.back();
+              //         Toast.myToast(
+              //             content: 'Phone number changed successfully');
+              //       },
+              //       size: const Size(100, 30),
+              //       needShadow: false,
+              //     ),
+              //   ],
+              //   'Details',
+              // );
             },
-            child: const CustomContainer(
               child: Padding(
-                padding: EdgeInsets.all(8.0),
-                child: Center(
-                  child: Text(
-                    'Change',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+                  padding: EdgeInsets.all(8.0),
+                  child: const Icon(Icons.edit_rounded,color: Colors.grey,))
           ),
         ],
       ),
@@ -238,13 +223,35 @@ class emailRow extends StatelessWidget {
       child: Row(
         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            'Email\n${email.text}',
-            style: const TextStyle(
-              fontSize: 12,
-              color: Colors.black,
-            ),
+          Icon(Icons.person, color: Colors.orange,),
+          SizedBox(width: 10,),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Email ID",
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.black54,
+                ),
+              ),
+              SizedBox(height: 2,),
+              Text(
+                "${email.text.isNotEmpty ? email.text : '-----------------'}",
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.black,
+                ),
+              ),
+            ],
           ),
+          // Text(
+          //   'Email\n${email.text}',
+          //   style: const TextStyle(
+          //     fontSize: 12,
+          //     color: Colors.black,
+          //   ),
+          // ),
           const Spacer(),
           InkWell(
             onTap: () {
@@ -270,20 +277,9 @@ class emailRow extends StatelessWidget {
                 'Details',
               );
             },
-            child: const CustomContainer(
               child: Padding(
-                padding: EdgeInsets.all(8.0),
-                child: Center(
-                  child: Text(
-                    'Change',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+                  padding: EdgeInsets.all(8.0),
+                  child: const Icon(Icons.edit_rounded,color: Color.fromARGB(255, 125, 16, 8),))
           ),
         ],
       ),
@@ -291,71 +287,71 @@ class emailRow extends StatelessWidget {
   }
 }
 
-class passwordRow extends StatelessWidget {
-  const passwordRow({
-    Key? key,
-    required this.password,
-  }) : super(key: key);
-
-  final TextEditingController password;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 9.0),
-      child: Row(
-        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const CustomContainer(
-            child: Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Center(
-                child: Text('********'),
-              ),
-            ),
-          ),
-          const Spacer(),
-          InkWell(
-            onTap: () {
-              CustomDialog.showDialog(
-                [
-                  CustomTextField(
-                    phone: password,
-                    hint: 'Password',
-                    type: TextInputType.visiblePassword,
-                    icon: const Icon(Icons.password),
-                    padding: true,
-                  ),
-                  CustomButton(
-                    text: 'Change',
-                    onPress: () {
-                      Get.back();
-                      Toast.myToast(content: 'Password changed successfully');
-                    },
-                    size: const Size(100, 30),
-                    needShadow: false,
-                  ),
-                ],
-                'Details',
-              );
-            },
-            child: const CustomContainer(
-              child: Padding(
-                padding: EdgeInsets.all(8.0),
-                child: Center(
-                  child: Text(
-                    'Change',
-                    style: TextStyle(
-                      fontSize: 10,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+// class passwordRow extends StatelessWidget {
+//   const passwordRow({
+//     Key? key,
+//     required this.password,
+//   }) : super(key: key);
+//
+//   final TextEditingController password;
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: const EdgeInsets.symmetric(horizontal: 9.0),
+//       child: Row(
+//         // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//         children: [
+//           const CustomContainer(
+//             child: Padding(
+//               padding: EdgeInsets.all(8.0),
+//               child: Center(
+//                 child: Text('********'),
+//               ),
+//             ),
+//           ),
+//           const Spacer(),
+//           InkWell(
+//             onTap: () {
+//               CustomDialog.showDialog(
+//                 [
+//                   CustomTextField(
+//                     phone: password,
+//                     hint: 'Password',
+//                     type: TextInputType.visiblePassword,
+//                     icon: const Icon(Icons.password),
+//                     padding: true,
+//                   ),
+//                   CustomButton(
+//                     text: 'Change',
+//                     onPress: () {
+//                       Get.back();
+//                       Toast.myToast(content: 'Password changed successfully');
+//                     },
+//                     size: const Size(100, 30),
+//                     needShadow: false,
+//                   ),
+//                 ],
+//                 'Details',
+//               );
+//             },
+//             child: const CustomContainer(
+//               child: Padding(
+//                 padding: EdgeInsets.all(8.0),
+//                 child: Center(
+//                   child: Text(
+//                     'Change',
+//                     style: TextStyle(
+//                       fontSize: 10,
+//                       color: Colors.black,
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+// }

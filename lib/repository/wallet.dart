@@ -7,9 +7,11 @@ import 'package:rummy/custom/toast.dart';
 import 'package:rummy/repository/authentication.dart';
 
 var wallet = {}.obs;
+// var wallet = {"Wallets": {}}.obs;
 
 class Wallet extends GetxController {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   static createWallet({required Map body}) async {
     log(data['accessToken']);

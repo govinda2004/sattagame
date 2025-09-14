@@ -8,7 +8,8 @@ import 'package:http/http.dart' as http;
 import 'authentication.dart';
 
 class Documents extends GetxController {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   static uploadDocs({
     aadhar1,

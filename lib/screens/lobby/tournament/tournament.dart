@@ -120,21 +120,21 @@ class _TournamentState extends State<Tournament> {
       ),
       floatingActionButton: index == 0
           ? InkWell(
-              onTap: () {
-                filters();
-              },
-              child: const CircleAvatar(
-                backgroundColor: Colors.amber,
-                radius: 20,
-                child: Center(
-                  child: Icon(
-                    Icons.filter_alt_sharp,
-                    color: Colors.white,
-                    size: 25,
-                  ),
-                ),
-              ),
-            )
+        onTap: () {
+          filters();
+        },
+        child: const CircleAvatar(
+          backgroundColor: Colors.amber,
+          radius: 20,
+          child: Center(
+            child: Icon(
+              Icons.filter_alt_sharp,
+              color: Colors.white,
+              size: 25,
+            ),
+          ),
+        ),
+      )
           : null,
     );
   }

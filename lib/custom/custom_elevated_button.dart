@@ -45,7 +45,7 @@ class CustomButton extends StatelessWidget {
                 : [],
           ),
           child: Card(
-            elevation: 5,
+            elevation: 3,
             shadowColor: Colors.grey,
             surfaceTintColor: Colors.grey,
             child: Container(

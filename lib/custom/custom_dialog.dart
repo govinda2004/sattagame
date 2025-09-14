@@ -6,8 +6,8 @@ class CustomDialog {
     Get.defaultDialog(
       title: title,
       content: SizedBox(
-        height: 300,
-        width: 300,
+        // height: 300,
+        // width: 300,
         child: Center(
           child: Padding(
             padding: const EdgeInsets.all(8.0),

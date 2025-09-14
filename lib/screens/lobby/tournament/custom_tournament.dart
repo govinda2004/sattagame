@@ -105,7 +105,7 @@ class CustomTournamentWidget extends StatelessWidget {
                 Column(
                   children: [
                     Text(
-                      'Entry: Rs. ${data.entryFee}',
+                      'Entry: Rs. ${data.entryFee ?? "10"}',
                       style: const TextStyle(
                         // color: Colors.white,
                         fontSize: 10,
@@ -168,13 +168,23 @@ class CustomTournamentWidget extends StatelessWidget {
                     ),
                   ),
                   const VerticalDivider(),
+                  // Text(
+                  //   'Tournament starts at\n${data.tournamentStart!.date}',
+                  //   textAlign: TextAlign.center,
+                  //   style: const TextStyle(
+                  //     fontSize: 10,
+                  //   ),
+                  // ),
                   Text(
-                    'Tournament starts at\n${data.tournamentStart!.date}',
+                    data.tournamentStart != null
+                        ? 'Tournament starts at\n${data.tournamentStart!.date}'
+                        : 'Tournament start at\n 01-08-24',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 10,
                     ),
                   ),
+
                 ],
               ),
             ),

@@ -8,7 +8,8 @@ import 'package:rummy/repository/authentication.dart';
 RxMap notifications = {}.obs;
 
 class Notifications extends GetxController {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   getAllNotification() async {
     await http.get(

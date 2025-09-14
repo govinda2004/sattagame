@@ -41,10 +41,12 @@ class CustomTabContainer extends StatelessWidget {
         borderRadius: radius ?? BorderRadius.circular(10),
         border: !border
             ? index != tabIndex
-                ? Border.all(
-                    color: Colors.grey,
-                  )
-                : null
+            ? Border.all(
+          color: Colors.grey,
+        )
+            : Border.all(
+          color: Colors.green,
+        )
             : null,
       ),
       child: Row(
@@ -53,17 +55,17 @@ class CustomTabContainer extends StatelessWidget {
         children: [
           icon != null
               ? Padding(
-                  padding: const EdgeInsets.all(4.0),
-                  child: SvgPicture.asset(
-                    icon!,
-                    height: 22,
-                    color: index == tabIndex
-                        ? Colors.white
-                        : unselectedColor == null
-                            ? Colors.black
-                            : Colors.white,
-                  ),
-                )
+            padding: const EdgeInsets.all(4.0),
+            child: SvgPicture.asset(
+              icon!,
+              height: 22,
+              color: index == tabIndex
+                  ? Colors.white
+                  : unselectedColor == null
+                  ? Colors.black
+                  : Colors.white,
+            ),
+          )
               : Container(),
           Text(
             title,
@@ -71,8 +73,8 @@ class CustomTabContainer extends StatelessWidget {
               color: index == tabIndex
                   ? textColor ?? Colors.white
                   : unselectedColor == null
-                      ? const Color.fromARGB(255, 114, 114, 114)
-                      : textColor,
+                  ? const Color.fromARGB(255, 114, 114, 114)
+                  : textColor,
               fontWeight: FontWeight.bold,
               fontSize: 12,
             ),

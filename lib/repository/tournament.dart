@@ -11,7 +11,8 @@ import 'authentication.dart';
 var allTournaments;
 
 class Tournaments extends GetxController {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   getAllTournaments() async {
     log(data['accessToken']);

@@ -53,12 +53,14 @@ class _LobbyState extends State<Lobby> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: const Color.fromARGB(255, 55, 6, 9),
+        // color: Colors.yellow[50],
+        // color: const Color.fromARGB(255, 55, 6, 9),
+        color:  Colors.grey[300],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              height: 80,
+              height: 120,
               width: MediaQuery.of(context).size.width,
               child: Image.network(
                 'https://th.bing.com/th/id/OIP.8aPL6x5npggHsG3KajnkPwHaEK?pid=ImgDet&rs=1',
@@ -69,7 +71,7 @@ class _LobbyState extends State<Lobby> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(left: 4, top: 8),
+                  padding: const EdgeInsets.only(left: 5, top: 5, bottom: 5,right: 5),
                   child: InkWell(
                     onTap: () {
                       setState(() {
@@ -84,18 +86,20 @@ class _LobbyState extends State<Lobby> {
                       height: 40,
                       icon: 'assets/Asset 15.svg',
                       width: MediaQuery.of(context).size.width / 3.7,
-                      color: const Color.fromARGB(255, 118, 0, 8),
-                      unselectedColor: const Color.fromARGB(255, 94, 91, 92),
+                      color:  Colors.orange,
+                      unselectedColor:  Colors.grey[600],
                       textColor: Colors.white,
                       radius: const BorderRadius.only(
                         topLeft: Radius.circular(7),
                         topRight: Radius.circular(7),
+                        bottomLeft: Radius.circular(7),
+                        bottomRight: Radius.circular(7),
                       ),
                     ),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(top: 8.0),
+                  padding: const EdgeInsets.only(left: 5, top: 5, bottom: 5,right: 5),
                   child: InkWell(
                     onTap: () {
                       setState(() {
@@ -110,18 +114,20 @@ class _LobbyState extends State<Lobby> {
                       height: 40,
                       icon: 'assets/cup rounded.svg',
                       width: MediaQuery.of(context).size.width / 3.4,
-                      unselectedColor: const Color.fromARGB(255, 80, 80, 80),
-                      color: const Color.fromARGB(255, 118, 0, 8),
+                      unselectedColor:  Colors.grey[600],
+                      color:  Colors.orange,
                       textColor: Colors.white,
                       radius: const BorderRadius.only(
                         topLeft: Radius.circular(7),
                         topRight: Radius.circular(7),
+                        bottomLeft: Radius.circular(7),
+                        bottomRight: Radius.circular(7),
                       ),
                     ),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.only(right: 4, top: 8),
+                  padding: const EdgeInsets.only(left: 5, top: 5, bottom: 5,right: 5),
                   child: InkWell(
                     onTap: () {
                       setState(() {
@@ -135,13 +141,15 @@ class _LobbyState extends State<Lobby> {
                       border: true,
                       height: 40,
                       icon: 'assets/cup rounded.svg',
-                      width: MediaQuery.of(context).size.width / 2.9,
-                      unselectedColor: const Color.fromARGB(255, 80, 80, 80),
-                      color: const Color.fromARGB(255, 118, 0, 8),
+                      width: MediaQuery.of(context).size.width / 2.8,
+                      unselectedColor:  Colors.grey[600],
+                      color:  Colors.orange,
                       textColor: Colors.white,
                       radius: const BorderRadius.only(
                         topLeft: Radius.circular(7),
                         topRight: Radius.circular(7),
+                        bottomLeft: Radius.circular(7),
+                        bottomRight: Radius.circular(7),
                       ),
                     ),
                   ),

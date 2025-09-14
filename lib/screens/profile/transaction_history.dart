@@ -23,41 +23,50 @@ class _TransactionHistoryState extends State<TransactionHistory> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: Colors.white,
+      color: Colors.grey[200],
       child: Padding(
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: [
             filters(),
             Padding(
-              padding: const EdgeInsets.all(4.0),
+              padding: const EdgeInsets.all(8.0),
               child: Container(
-                height: 200,
+                height: 400,
                 decoration: BoxDecoration(
-                  border: Border.all(
-                    color: Colors.black26,
-                  ),
-                  borderRadius: BorderRadius.circular(4),
+                  color: Colors.white,
+                  border: Border.all(color: Colors.transparent),
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black12,
+                      blurRadius: 8,
+                      spreadRadius: 2,
+                    ),
+                  ],
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Padding(
-                      padding: EdgeInsets.all(8.0),
-                      child: Text('Transaction Details List'),
-                    ),
+                    // const Padding(
+                    //   padding: EdgeInsets.all(16.0),
+                    //   child: Text(
+                    //     'Transaction Details List',
+                    //     style: TextStyle(
+                    //       fontSize: 18,
+                    //       fontWeight: FontWeight.bold,
+                    //       color: Colors.black87,
+                    //     ),
+                    //   ),
+                    // ),
                     Expanded(
-                      child: false == true
-                          ? ListView.builder(
-                              itemCount: transactions.length,
-                              itemBuilder: (context, index) {
-                                return const TransactionDetailCard();
-                              },
-                            )
-                          : const Center(
-                              child: Text('No history Available'),
-                            ),
+                      child: ListView.builder(
+                        itemCount: 5,
+                        itemBuilder: (context, index) {
+                          return const TransactionDetailCard();
+                        },
+                      ),
                     ),
                   ],
                 ),
@@ -73,7 +82,6 @@ class _TransactionHistoryState extends State<TransactionHistory> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        const Text('Select'),
         PopupMenuButton<String>(
           position: PopupMenuPosition.under,
           itemBuilder: (context) {
@@ -86,18 +94,23 @@ class _TransactionHistoryState extends State<TransactionHistory> {
           },
           child: Container(
             height: 40,
-            width: 150,
+            width: 160,
             decoration: BoxDecoration(
-              border: Border.all(color: Colors.black26),
-              borderRadius: BorderRadius.circular(3),
+              gradient: LinearGradient(
+                colors: [Colors.orangeAccent, Colors.deepOrange],
+              ),
+              borderRadius: BorderRadius.circular(8),
             ),
             child: const Padding(
-              padding: EdgeInsets.all(8.0),
+              padding: EdgeInsets.symmetric(horizontal: 16.0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('All Games'),
-                  Icon(Icons.arrow_drop_down_outlined),
+                  Text(
+                    'All Games',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  Icon(Icons.arrow_drop_down_outlined, color: Colors.white),
                 ],
               ),
             ),
@@ -105,24 +118,6 @@ class _TransactionHistoryState extends State<TransactionHistory> {
         ),
         PopupMenuButton<String>(
           position: PopupMenuPosition.under,
-          child: Container(
-            height: 40,
-            width: 150,
-            decoration: BoxDecoration(
-              border: Border.all(color: Colors.black26),
-              borderRadius: BorderRadius.circular(3),
-            ),
-            child: const Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('All Transactions'),
-                  Icon(Icons.arrow_drop_down_outlined),
-                ],
-              ),
-            ),
-          ),
           itemBuilder: (context) {
             return [
               const PopupMenuItem(
@@ -151,6 +146,29 @@ class _TransactionHistoryState extends State<TransactionHistory> {
               ),
             ];
           },
+          child: Container(
+            height: 40,
+            width: 160,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Colors.lightBlueAccent, Colors.blue],
+              ),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'All Transactions',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                  Icon(Icons.arrow_drop_down_outlined, color: Colors.white),
+                ],
+              ),
+            ),
+          ),
         ),
       ],
     );
@@ -165,110 +183,123 @@ class TransactionDetailCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey),
-          borderRadius: BorderRadius.circular(2),
-        ),
-        child: Column(
-          children: [
-            Container(
-              color: const Color.fromARGB(255, 186, 185, 185),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Transaction Id: 7126254',
-                      style: TextStyle(
-                        color: Colors.black54,
-                        fontWeight: FontWeight.bold,
+      padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+      child: InkWell(
+        onTap: () {
+          // Add onTap action if needed
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            gradient: LinearGradient(
+              colors: [Colors.white, Colors.grey.shade200],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 6,
+                offset: Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Column(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.orange.shade50,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(12),
+                    topRight: Radius.circular(12),
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Transaction Id: 7126254',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87,
+                        ),
                       ),
+                      Image.asset(
+                        'assets/logo without background.png',
+                        height: 20,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(12.0),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const Icon(Icons.calendar_today, size: 18,color: Colors.orange,),
+                            const SizedBox(width: 8),
+                            const Text(
+                              'Date\n27-01-2022',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            const Icon(Icons.details, size: 18,color: Colors.orange,),
+                            const SizedBox(width: 8),
+                            const Text(
+                              'Details\nGame type pool\nTable Id: 7354',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                    Image.asset(
-                      'assets/logo without background.png',
-                      height: 20,
+                    const Spacer(),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        const Text(
+                          'Txn. Amount',
+                          style: TextStyle(
+                            color: Colors.black87,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                        Text(
+                          'Rs. -100',
+                          style: TextStyle(
+                            color: Colors.red.shade700,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        const Icon(Icons.download, color: Colors.orange),
+                      ],
                     ),
                   ],
                 ),
               ),
-            ),
-            Row(
-              children: [
-                const Padding(
-                  padding: EdgeInsets.all(8.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Icon(Icons.calendar_month),
-                          Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Text(
-                              'Date\n27-01-2022',
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Icon(Icons.details),
-                          Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Text(
-                              'Details\nGame type pool\nTable Id: 7354',
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 10,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const Spacer(),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    children: [
-                      const Text(
-                        'Txn. Amount',
-                        style: TextStyle(
-                          color: Colors.black54,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                        ),
-                      ),
-                      Text(
-                        'Rs. -100',
-                        style: TextStyle(
-                          color: Colors.red.shade900,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 20,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

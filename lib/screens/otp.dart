@@ -9,8 +9,8 @@ import 'package:rummy/repository/authentication.dart';
 
 import '../custom/custom_elevated_button.dart';
 import '../custom/custom_textfield.dart';
+import '../custom/toast.dart';
 import '../styles/styles.dart';
-
 class OTPVerification extends StatelessWidget {
   final String phone;
   final bool isSignup;
@@ -22,105 +22,194 @@ class OTPVerification extends StatelessWidget {
 
   var seconds = 30.obs;
   final _otp = TextEditingController();
-  var canResend = false.obs;
 
   @override
   Widget build(BuildContext context) {
+    // Timer to update countdown
     Timer.periodic(const Duration(seconds: 1), (timer) {
       if (seconds.value > 0) {
         seconds.value -= 1;
       }
     });
 
+    final size = MediaQuery.of(context).size;
+
     return Obx(
-      () => Scaffold(
-        appBar: AppBar(
-          leading: Padding(
-            padding: const EdgeInsets.only(
-              top: 8,
-              left: 8,
-            ),
-            child: Image.asset(
-              'assets/logo without background.png',
-              width: 200,
-              fit: BoxFit.contain,
-            ),
-          ),
-          centerTitle: true,
-        ),
-        body: Center(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  'OTP Verification',
-                  style: textStyle1,
+          () => Scaffold(
+        body: Stack(
+          children: [
+            // Gradient Background
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.white,
+                    const Color(0xff660403).withOpacity(0.8),
+                  ],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
                 ),
-                SizedBox(
-                  height: 70,
-                  width: 360,
-                  child: CustomTextField(
-                    phone: _otp,
-                    hint: 'OTP',
-                    type: TextInputType.number,
-                    maxLength: 6,
-                    icon: const Icon(
-                      Icons.code,
-                      color: Color.fromARGB(255, 128, 21, 14),
-                    ),
-                    padding: true,
-                  ),
+              ),
+            ),
+            // Centered Logo as Background Watermark
+            Center(
+              child: Opacity(
+                opacity: 0.05,
+                child: Image.asset(
+                  'assets/logo without background.png',
+                  height: size.width * 0.8,
+                  fit: BoxFit.contain,
                 ),
-                Row(
+              ),
+            ),
+            // OTP Form
+            Center(
+              child: SingleChildScrollView(
+                child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text("Resend OTP in ${seconds.value} seconds"),
-                    Visibility(
-                      visible: seconds.value == 0,
-                      child: TextButton(
-                        onPressed: () {
-                          seconds.value = 30;
-                          Auth().loginPhone(phone: phone, canPush: false);
-                        },
-                        child: const Text(
-                          "Resend",
-                          style: TextStyle(
-                            color: Colors.black,
-                          ),
-                        ),
+                    Image.asset(
+                      "assets/logo without background.png",
+                      height: 120,
+                    ),
+                    const SizedBox(height: 20),
+                    Text(
+                      'OTP Verification',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
+                    ),
+                    const SizedBox(height: 20),
+                    _buildInputField(
+                      controller: _otp,
+                      hint: 'Enter OTP',
+                      icon: Icons.code,
+                      inputType: TextInputType.number,
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Resend OTP in ${seconds.value}s",
+                          style: const TextStyle(color: Colors.white70),
+                        ),
+                        if (seconds.value == 0)
+                          TextButton(
+                            onPressed: () {
+                              seconds.value = 30;
+                              Auth().loginPhone(phone: phone, canPush: false);
+                            },
+                            child: const Text(
+                              "Resend",
+                              style: TextStyle(
+                                color: Colors.yellow,
+                                decoration: TextDecoration.underline,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    _buildActionButton(
+                      text: 'Verify OTP',
+                      onPressed: () async {
+                        if (_otp.text.isNotEmpty) {
+                          context.loaderOverlay.show();
+                          if (!isSignup) {
+                            await Auth().verifyLoginOtp(
+                              phone: phone,
+                              otp: _otp.text,
+                            );
+                          } else {
+                            await Auth().verifySignupOtp(
+                              phone: phone,
+                              otp: _otp.text,
+                            );
+                          }
+                          context.loaderOverlay.hide();
+                        } else {
+                          Toast.myToast(
+                            content: 'Please enter the OTP',
+                          );
+                        }
+                      },
                     ),
                   ],
                 ),
-                CustomButton(
-                  text: 'Verify OTP',
-                  onPress: () async {
-                    if (_otp.text.isNotEmpty) {
-                      context.loaderOverlay.show();
-                      if (!isSignup) {
-                        await Auth().verifyLoginOtp(
-                          phone: phone,
-                          otp: _otp.text,
-                        );
-                      } else {
-                        await Auth().verifySignupOtp(
-                          phone: phone,
-                          otp: _otp.text,
-                        );
-                      }
-                      context.loaderOverlay.hide();
-                    }
-                  },
-                  size: const Size(350, 45),
-                  needShadow: false,
-                ),
-              ],
+              ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInputField({
+    required TextEditingController controller,
+    required String hint,
+    required IconData icon,
+    TextInputType inputType = TextInputType.text,
+  }) {
+    return Container(
+      width: 360,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black26,
+            blurRadius: 8,
+            offset: const Offset(2, 4),
           ),
+        ],
+      ),
+      child: TextField(
+        controller: controller,
+        keyboardType: inputType,
+        maxLength: 6,
+        decoration: InputDecoration(
+          prefixIcon: Icon(icon, color: Colors.orange),
+          hintText: hint,
+          counterText: "", // Hides the counter
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide.none,
+          ),
+          filled: true,
+          fillColor: Colors.white,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 15),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActionButton({
+    required String text,
+    required VoidCallback onPressed,
+  }) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: ElevatedButton.styleFrom(
+        backgroundColor: Colors.orange,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 40),
+        elevation: 8,
+      ),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 16,
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
         ),
       ),
     );
   }
 }
+

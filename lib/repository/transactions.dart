@@ -8,7 +8,8 @@ import 'package:http/http.dart' as http;
 import 'package:rummy/repository/authentication.dart';
 
 class TransactionsRepo extends GetxController {
-  static String baseUrl = 'http://api.newtonrummy.com';
+  // static String baseUrl = 'http://api.newtonrummy.com';
+  static String baseUrl = 'https://server.newtonrummy.com';
 
   getTransactions() async {
     await http.get(

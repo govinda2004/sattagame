@@ -1,4 +1,3 @@
-// ignore_for_file: invalid_use_of_protected_member
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -22,8 +21,6 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 
-
-
 Future<void> main() async {
   ErrorWidget.builder = (details) {
     return Center(
@@ -33,6 +30,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Firebase.initializeApp(
+
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
@@ -53,9 +51,9 @@ Future<void> main() async {
     sound: true,
   );
 
-  await messaging.getToken().then((value) {
-    Token.sendToken(value!);
-  });
+  // await messaging.getToken().then((value) {
+  //   Token.sendToken(value!);
+  // });
 
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {
     debugPrint('Got a message whilst in the foreground!');
